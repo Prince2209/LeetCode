@@ -1,6 +1,7 @@
 class Solution {
 public:
     bool isPalindrome(string s) {
+        transform(s.begin(), s.end(), s.begin(), ::tolower);
         int st = 0,end = s.length()-1;
         while (st < end) {
 
@@ -14,8 +15,7 @@ public:
                 continue;
             }
 
-            if (tolower((unsigned char)s[st]) !=
-                tolower((unsigned char)s[end])) {
+            if (s[st] != s[end]) {
                 return false;
             }
 
